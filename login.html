@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login to Wi-Fi - XVANNN07</title>
+    <style>
+        :root {
+            --primary-gradient: linear-gradient(135deg, #6e45e2 0%, #88d3ce 100%);
+            --vibrant-purple: #8e2de2;
+            --vibrant-magenta: #ff0080;
+            --dark-bg: #0f0c29;
+            --charcoal: #1a1a2e;
+            --glass: rgba(255, 255, 255, 0.1);
+            --glass-border: rgba(255, 255, 255, 0.2);
+            --text-white: #ffffff;
+            --text-dim: rgba(255, 255, 255, 0.6);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+        }
+
+        body {
+            background-color: var(--dark-bg);
+            color: var(--text-white);
+            height: 100vh;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        /* Animated Background */
+        .bg-glow {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            background: radial-gradient(circle at 20% 30%, rgba(142, 45, 226, 0.4) 0%, transparent 50%),
+                        radial-gradient(circle at 80% 70%, rgba(255, 0, 128, 0.3) 0%, transparent 50%);
+            background-color: var(--dark-bg);
+        }
+
+        .main-container {
+            display: flex;
+            width: 100%;
+            max-width: 600px;
+            padding: 2rem;
+            position: relative;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .pill-decoration {
+            position: absolute;
+            background: var(--primary-gradient);
+            border-radius: 50px;
+            filter: blur(40px);
+            opacity: 0.6;
+            z-index: -1;
+        }
+
+        .pill-1 { width: 300px; height: 100px; top: -10%; left: -20%; transform: rotate(-30deg); }
+        .pill-2 { width: 200px; height: 80px; bottom: -10%; right: -20%; transform: rotate(45deg); background: var(--vibrant-magenta); }
+
+        /* Content Section */
+        .content-section {
+            width: 100%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+            z-index: 10;
+        }
+
+        h1 {
+            font-size: 3.5rem;
+            font-weight: 800;
+            margin-bottom: 1rem;
+            line-height: 1.1;
+            background: linear-gradient(to right, #fff, #a5a5a5);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        p.subtitle {
+            color: var(--text-dim);
+            font-size: 1.1rem;
+            margin-bottom: 2.5rem;
+            max-width: 400px;
+        }
+
+        .login-form {
+            width: 100%;
+            max-width: 380px;
+        }
+
+        .input-group {
+            margin-bottom: 1.2rem;
+            position: relative;
+        }
+
+        .input-group input {
+            width: 100%;
+            padding: 1.2rem 1.5rem;
+            background: var(--glass);
+            border: 1px solid var(--glass-border);
+            border-radius: 100px;
+            color: white;
+            font-size: 1rem;
+            outline: none;
+            backdrop-filter: blur(10px);
+            transition: all 0.3s ease;
+            text-align: center;
+        }
+
+        .input-group input:focus {
+            background: rgba(255, 255, 255, 0.15);
+            border-color: var(--vibrant-purple);
+            box-shadow: 0 0 20px rgba(142, 45, 226, 0.3);
+        }
+
+        .btn-submit {
+            width: 100%;
+            padding: 1.2rem;
+            border: none;
+            border-radius: 100px;
+            background: var(--vibrant-purple);
+            color: white;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 10px 20px rgba(142, 45, 226, 0.4);
+            margin-top: 1rem;
+        }
+
+        .btn-submit:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 15px 30px rgba(142, 45, 226, 0.6);
+            background: #9d42ff;
+        }
+
+        .error-msg {
+            color: #ff4d4d;
+            font-size: 0.9rem;
+            margin-top: 1rem;
+            padding: 0 1rem;
+        }
+
+        .trial-link {
+            display: inline-block;
+            margin-top: 2rem;
+            color: var(--text-dim);
+            text-decoration: none;
+            font-size: 0.9rem;
+            transition: color 0.3s;
+        }
+
+        .trial-link:hover {
+            color: var(--vibrant-magenta);
+        }
+
+        .trial-link span {
+            color: var(--vibrant-magenta);
+            font-weight: 600;
+        }
+
+        /* Responsiveness */
+        @media (max-width: 480px) {
+            h1 {
+                font-size: 2.8rem;
+            }
+            .main-container {
+                padding: 1.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="bg-glow"></div>
+    <div class="pill-decoration pill-1"></div>
+    <div class="pill-decoration pill-2"></div>
+
+    $(if chap-id)
+    <form name="sendin" action="$(link-login-only)" method="post" style="display:none;">
+        <input type="hidden" name="username" />
+        <input type="hidden" name="password" />
+        <input type="hidden" name="dst" value="$(link-orig)" />
+        <input type="hidden" name="popup" value="true" />
+    </form>
+    <script type="text/javascript" src="/md5.js"></script>
+    <script type="text/javascript">
+        function doLogin() {
+            document.sendin.username.value = document.login.username.value;
+            document.sendin.password.value = hexMD5('$(chap-id)' + document.login.password.value + '$(chap-challenge)');
+            document.sendin.submit();
+            return false;
+        }
+    </script>
+    $(endif)
+
+    <div class="main-container">
+        <div class="content-section">
+            <h1>Hotspot<br>Khrisna</h1>
+            <p class="subtitle">Masukan Username dan Password Untuk Login</p>
+
+            <form class="login-form" name="login" action="$(link-login-only)" method="post" $(if chap-id) onSubmit="return doLogin()" $(endif)>
+                <input type="hidden" name="dst" value="$(link-orig)" />
+                <input type="hidden" name="popup" value="true" />
+
+                <div class="input-group">
+                    <input type="text" name="username" placeholder="Username" value="$(username)" required autocorrect="off" autocapitalize="off">
+                </div>
+                <div class="input-group">
+                    <input type="password" name="password" placeholder="Password" required>
+                </div>
+
+                <button type="submit" class="btn-submit">Login</button>
+
+                $(if error)
+                <div class="error-msg">$(error)</div>
+                $(endif)
+            </form>
+
+            $(if trial == 'yes')
+            <a href="$(link-login-only)?dst=$(link-orig-esc)&amp;username=T-$(mac-esc)" class="trial-link">
+                New here? <span>Start free trial</span>
+            </a>
+            $(endif)
+        </div>
+    </div>
+
+    <script type="text/javascript">
+        document.login.username.focus();
+    </script>
+</body>
+</html>

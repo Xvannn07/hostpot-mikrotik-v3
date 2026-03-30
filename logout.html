@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hotspot Disconnected - XVANNN07</title>
+    <style>
+        :root {
+            --primary-gradient: linear-gradient(135deg, #6e45e2 0%, #88d3ce 100%);
+            --vibrant-purple: #8e2de2;
+            --vibrant-magenta: #ff0080;
+            --dark-bg: #0f0c29;
+            --charcoal: #1a1a2e;
+            --glass: rgba(255, 255, 255, 0.05);
+            --glass-border: rgba(255, 255, 255, 0.1);
+            --text-white: #ffffff;
+            --text-dim: rgba(255, 255, 255, 0.6);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+        }
+
+        body {
+            background-color: var(--dark-bg);
+            color: var(--text-white);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            overflow: hidden;
+        }
+
+        .bg-glow {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            background: radial-gradient(circle at 10% 10%, rgba(142, 45, 226, 0.3) 0%, transparent 50%),
+                        radial-gradient(circle at 90% 90%, rgba(255, 0, 128, 0.2) 0%, transparent 50%);
+            background-color: var(--dark-bg);
+        }
+
+        .logout-container {
+            width: 100%;
+            max-width: 500px;
+            z-index: 10;
+            text-align: center;
+        }
+
+        .header {
+            margin-bottom: 3rem;
+        }
+
+        .header h1 {
+            font-size: 2.5rem;
+            font-weight: 800;
+            background: linear-gradient(to right, #fff, #a5a5a5);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 0.5rem;
+        }
+
+        .user-badge {
+            display: inline-block;
+            padding: 0.5rem 1.5rem;
+            background: var(--glass);
+            border: 1px solid var(--glass-border);
+            border-radius: 100px;
+            color: var(--text-dim);
+            font-weight: 600;
+            font-size: 0.9rem;
+            margin-top: 1rem;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 1.5rem;
+            margin-bottom: 3rem;
+        }
+
+        .stat-card {
+            background: var(--glass);
+            border: 1px solid var(--glass-border);
+            padding: 1.5rem;
+            border-radius: 24px;
+            backdrop-filter: blur(20px);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .stat-label {
+            color: var(--text-dim);
+            font-size: 0.9rem;
+        }
+
+        .stat-value {
+            font-size: 1.1rem;
+            font-weight: 600;
+            color: var(--text-white);
+        }
+
+        .btn-reconnect {
+            width: 100%;
+            padding: 1.2rem;
+            border: none;
+            border-radius: 100px;
+            background: var(--vibrant-purple);
+            color: white;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-align: center;
+            text-decoration: none;
+            display: block;
+            box-shadow: 0 10px 20px rgba(142, 45, 226, 0.4);
+        }
+
+        .btn-reconnect:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 15px 30px rgba(142, 45, 226, 0.6);
+            background: #9d42ff;
+        }
+
+        .pill-decoration {
+            position: absolute;
+            background: var(--primary-gradient);
+            border-radius: 50px;
+            filter: blur(60px);
+            opacity: 0.3;
+            z-index: -1;
+        }
+
+        .pill-1 { width: 400px; height: 150px; top: -50px; left: -100px; transform: rotate(-15deg); }
+        .pill-2 { width: 300px; height: 100px; bottom: -50px; right: -50px; transform: rotate(20deg); background: var(--vibrant-magenta); }
+
+    </style>
+    <script language="JavaScript">
+        function openLogin() {
+            if (window.name != 'hotspot_logout') return true;
+            open('$(link-login)', '_blank', '');
+            window.close();
+            return false;
+        }
+    </script>
+</head>
+<body>
+    <div class="bg-glow"></div>
+    <div class="pill-decoration pill-1"></div>
+    <div class="pill-decoration pill-2"></div>
+
+    <div class="logout-container">
+        <div class="header">
+            <h1>Selamat Tinggal.</h1>
+            <div class="user-badge">
+                Kamu telah berhasil logout. Terima kasih telah menggunakan layanan kami!
+            </div>
+        </div>
+
+        <div class="stats-grid">
+            <div class="stat-card">
+                <span class="stat-label">Username</span>
+                <span class="stat-value">$(username)</span>
+            </div>
+            
+            <div class="stat-card">
+                <span class="stat-label">Waktu Berjalan</span>
+                <span class="stat-value">$(uptime)</span>
+            </div>
+
+            <div class="stat-card">
+                <span class="stat-label">Penggunaan Data</span>
+                <span class="stat-value">$(bytes-in-nice) Unduh / $(bytes-out-nice) Unggah</span>
+            </div>
+        </div>
+
+        <form action="$(link-login)" name="login" onSubmit="return openLogin()">
+            <button type="submit" class="btn-reconnect">Login Kembali</button>
+        </form>
+    </div>
+</body>
+</html>

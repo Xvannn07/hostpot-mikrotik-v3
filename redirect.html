@@ -1,0 +1,117 @@
+$(if http-status == 302)Hotspot redirect$(endif)
+$(if http-header == "Location")$(link-redirect)$(endif)
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Redirecting...</title>
+    <meta http-equiv="refresh" content="2; url=$(link-redirect)">
+    <meta http-equiv="pragma" content="no-cache">
+    <meta http-equiv="expires" content="-1">
+    <style>
+        :root {
+            --primary-gradient: linear-gradient(135deg, #6e45e2 0%, #88d3ce 100%);
+            --vibrant-purple: #8e2de2;
+            --vibrant-magenta: #ff0080;
+            --dark-bg: #0f0c29;
+            --charcoal: #1a1a2e;
+            --glass: rgba(255, 255, 255, 0.05);
+            --glass-border: rgba(255, 255, 255, 0.1);
+            --text-white: #ffffff;
+            --text-dim: rgba(255, 255, 255, 0.6);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+        }
+
+        body {
+            background-color: var(--dark-bg);
+            color: var(--text-white);
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+        }
+
+        .bg-glow {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            background: radial-gradient(circle at 10% 10%, rgba(142, 45, 226, 0.3) 0%, transparent 50%),
+                        radial-gradient(circle at 90% 90%, rgba(255, 0, 128, 0.2) 0%, transparent 50%);
+            background-color: var(--dark-bg);
+        }
+
+        .loader-container {
+            text-align: center;
+            z-index: 10;
+        }
+
+        .loader {
+            width: 80px;
+            height: 80px;
+            border: 4px solid var(--glass);
+            border-top: 4px solid var(--vibrant-purple);
+            border-radius: 50%;
+            display: inline-block;
+            animation: spin 1s linear infinite;
+            margin-bottom: 2rem;
+            box-shadow: 0 0 20px rgba(142, 45, 226, 0.2);
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        .text {
+            font-size: 1.5rem;
+            font-weight: 700;
+            background: linear-gradient(to right, #fff, #a5a5a5);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 0.5rem;
+        }
+
+        .subtext {
+            color: var(--text-dim);
+            font-size: 0.9rem;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+        }
+
+        .pill-decoration {
+            position: absolute;
+            background: var(--primary-gradient);
+            border-radius: 50px;
+            filter: blur(60px);
+            opacity: 0.3;
+            z-index: -1;
+        }
+
+        .pill-1 { width: 400px; height: 150px; top: -50px; left: -100px; transform: rotate(-15deg); }
+        .pill-2 { width: 300px; height: 100px; bottom: -50px; right: -50px; transform: rotate(20deg); background: var(--vibrant-magenta); }
+
+    </style>
+</head>
+<body>
+    <div class="bg-glow"></div>
+    <div class="pill-decoration pill-1"></div>
+    <div class="pill-decoration pill-2"></div>
+
+    <div class="loader-container">
+        <div class="loader"></div>
+        <div class="text">Connecting...</div>
+        <div class="subtext">Please wait a moment</div>
+    </div>
+</body>
+</html>
